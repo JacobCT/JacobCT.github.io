@@ -1,5 +1,6 @@
 ---
 layout: archive
+classes: athletics-page
 title: "Athletics"
 permalink: /athletics/
 author_profile: true

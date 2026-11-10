@@ -35,3 +35,7 @@ The International Pulsar Timing Array brings together data, expertise, and analy
 ## Contributing to IPTA DR3
 
 I actively participate in the IPTA Gravitational Wave Analysis Working Group and follow the development of the collaboration's analysis programme. I will contribute to the gravitational-wave analysis of IPTA DR3, working with the wider collaboration to help validate and interpret the results from this international data set.
+
+<div class="project-links">
+  <a href="https://ipta4gw.org/" target="_blank" rel="noopener noreferrer">Visit the IPTA website &rarr;</a>
+</div>

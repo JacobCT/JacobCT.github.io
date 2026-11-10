@@ -46,6 +46,10 @@ Curyło et al. (2026) developed full-Stokes, frequency-dependent pulse templates
 
 <div class="research-contribution"><strong>My contribution across these studies:</strong> I helped obtain PPTA observations and contributed to review of the analyses and manuscripts.</div>
 
+<div class="project-links">
+  <a href="https://www.atnf.csiro.au/projects/science/pulsars/research-pulsar-ppta/" target="_blank" rel="noopener noreferrer">Visit the PPTA website &rarr;</a>
+</div>
+
 <!-- <div class="project-links">
   <a href="{{ '/publication/targeted-eccentric-smbhb/' | relative_url }}">Eccentric-binary search</a>
   <a href="{{ '/publication/anisotropy-ppta/' | relative_url }}">Anisotropy search</a>

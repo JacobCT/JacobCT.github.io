@@ -35,3 +35,7 @@ Pulsar timing arrays and LISA probe different parts of the gravitational-wave sp
 ## Looking for shared opportunities
 
 I follow developments in the LISA mission closely and look for opportunities where the two communities can work together. Potential connections include consistent modelling of massive-black-hole populations, coordinated use of electromagnetic observations, transferable statistical methods, and joint efforts to understand how sources evolve across the gravitational-wave spectrum. My aim is to help develop these links as PTA and LISA science continue to mature.
+
+<div class="project-links">
+  <a href="https://www.esa.int/missions/about-us/directorates/science/lisa/lisa" target="_blank" rel="noopener noreferrer">Visit the LISA website (ESA) &rarr;</a>
+</div>

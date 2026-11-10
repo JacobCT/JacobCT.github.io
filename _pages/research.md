@@ -50,11 +50,12 @@ header:
   <div class="section-heading research-section__heading">
     <div>
       <p class="eyebrow">Collaboration research</p>
-      <h2 id="collaboration-research-title">PPTA, IPTA, and LISA collaboration</h2>
+      <h2 id="collaboration-research-title">Scientific collaborations and sustainability</h2>
     </div>
     <p class="research-section__lede">Pulsar-timing-array science is built on long observing campaigns, careful data validation, and close collaboration across a wide range of expertise. Within the Parkes Pulsar Timing Array, I contribute to this broader programme primarily by performing pulsar observations and by reviewing analyses and manuscripts. Collaboration projects that I have directly contributed to include: testing whether PTAs can constrain extremely massive binaries at cosmic dawn, searching for eccentric binaries in OJ 287 and nearby galaxy clusters, looking for anisotropy in the gravitational-wave background, and improving timing through frequency- and phase-resolved polarimetric templates. Although I do not lead the central analyses in these papers, the observational and review work helps ensure that the underlying data products and scientific conclusions are robust. As a member of the International Pulsar Timing Array, I actively participate in the Gravitational Wave Analysis Working Group and plan to contribute to the analysis of IPTA DR3, especially the continuous gravitational wave searches. I am also a LISA community member. I follow the mission's scientific development closely, and continually look for opportunities to connect PTA and LISA science through shared questions in multimessenger astronomy, source modelling, and massive-black-hole evolution.</p>
+    <p class="research-section__lede">Beyond these scientific collaborations, I have been a member of <a href="https://a4e.org/" target="_blank" rel="noopener noreferrer">Astronomers for Planet Earth (A4E)</a> since 2023, an international community bringing an astronomical perspective to climate awareness and sustainability.</p>
   </div>
-  <div class="research-grid research-grid--compact">
+  <div class="research-grid research-grid--compact research-grid--collaborations">
     {% for project in collaboration_projects %}
       {% include research-card.html project=project %}
     {% endfor %}

@@ -1,0 +1,40 @@
+/* Shared observatory chrome. Cyan/orange/purple data-series colors are retained. */
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("../fonts/source-sans-3.ttf") format("truetype");
+  font-weight: 200 900;
+  font-display: swap;
+}
+:root {
+  --bg: #202221;
+  --panel: #252825;
+  --line: #51574e;
+  --text: #eae8e1;
+  --muted: #a8ada6;
+  --accent: #a3b5a0;
+}
+body { font-family: "Source Sans 3", "Segoe UI", sans-serif; background: var(--bg); }
+a, .eyebrow, .text-button, .simulation-card__cta,
+.simulation-nav a[aria-current=page], .simulation-nav a:hover { color: var(--accent); }
+a { text-underline-offset: 4px; }
+h1, h2, h3 { font-weight: 450; letter-spacing: -0.02em; }
+.lede, .simulation-card__body>p:not(.eyebrow), .legend { color: #d7d8d2; }
+.facts, .tag, .scene-panel, .controls, .plot-card, .emission-diagram,
+.simulation-card, .simulation-topics li, details { border-radius: 0; background: var(--panel); box-shadow: none; }
+.simulation-card { border-width: 0 0 1px; background: transparent; }
+.simulation-card__heading, .simulation-card__body { padding-left: 0; padding-right: 0; }
+.simulation-card:hover, .simulation-card:focus-within { border-color: var(--accent); }
+.simulation-topics li { border: 0; padding-left: 0; padding-right: 8px; }
+.scene-wrap, .emission-diagram canvas { background: #191c1a; }
+button, select { border-radius: 3px; background: #30372e; border-color: #879a81; }
+button:hover { background: #343a32; border-color: var(--accent); }
+button.selected, button.primary { color: #182017; background: var(--accent); border-color: var(--accent); }
+button:focus-visible, select:focus-visible, a:focus-visible { outline-color: var(--accent); }
+.tag { color: var(--muted); border-color: var(--line); }
+.transport, .method, .equation, .emission-facts>div,
+.emission-status, .emission-explanation, .emission-budget article,
+.emission-observer { background: var(--panel); border-radius: 0; }
+.emission-status { border-left-color: var(--accent); }
+input[type="range"], input[type="checkbox"] { accent-color: var(--accent); }
+.primary:hover { color: #202221; background: var(--accent); }
+.library-intro h1 { font-size: clamp(32px, 4vw, 52px); }
