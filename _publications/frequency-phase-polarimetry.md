@@ -2,7 +2,7 @@
 title: "Frequency- and phase-resolved polarimetry of millisecond pulsars and its application to timing"
 collection: publications
 permalink: /publication/frequency-phase-polarimetry/
-date: 2025-12-10
+date: 2026-05-06
 year: 2026
 publication_type: "Peer-reviewed article"
 authors:
@@ -28,6 +28,9 @@ authors:
 highlight_author: "Jacob Cardinal Tremblay"
 journal: "Monthly Notices of the Royal Astronomical Society"
 journal_abbreviation: "MNRAS"
+volume: "549"
+issue: "4"
+article_number: "stag835"
 doi: "10.1093/mnras/stag835"
 doi_url: "https://doi.org/10.1093/mnras/stag835"
 arxiv: "2512.09220"

@@ -733,7 +733,8 @@ button:focus-visible {
 
   &__visual {
     display: block;
-    aspect-ratio: 2.1 / 1;
+    aspect-ratio: 16 / 9;
+    flex-shrink: 0;
     overflow: hidden;
     border-bottom: 1px solid var(--border);
     background: #07111f;
@@ -756,6 +757,18 @@ button:focus-visible {
         object-fit: contain;
       }
     }
+
+    &--full img {
+      object-fit: contain;
+    }
+  }
+
+  &__credit {
+    margin: 0 !important;
+    padding: 0.45rem 1.2rem 0;
+    color: $muted-text-color !important;
+    font-size: 0.52rem !important;
+    line-height: 1.45;
   }
 
   &__body {

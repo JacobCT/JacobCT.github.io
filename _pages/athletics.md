@@ -33,6 +33,37 @@ as it taught me many important life skills which continue to be useful in my aca
 
 ### A highlight of my diving accomplishments at WVU can be found at this [link](https://wvusports.com/sports/mens-swimming-and-diving/roster/jacob-cardinal-tremblay/14100):
 
+<section class="press-section" aria-labelledby="athletic-features-title">
+  <div class="press-section__heading">
+    <p class="eyebrow">Competition &amp; recognition</p>
+    <h2 id="athletic-features-title">Selected Athletic Features</h2>
+    <p>Competition reports, national honors, and profiles from my years in Canadian, NCAA, and German diving.</p>
+  </div>
+
+  <div class="press-grid">
+    {% assign dated_features = site.data.athletic_features | where_exp: "feature", "feature.date != nil" | sort: "date" | reverse %}
+    {% assign undated_features = site.data.athletic_features | where_exp: "feature", "feature.date == nil" %}
+    {% assign athletic_features = dated_features | concat: undated_features %}
+    {% for feature in athletic_features %}
+    <article class="press-card">
+      <a class="press-card__visual press-card__visual--full" href="{{ feature.url | escape }}" target="_blank" rel="noopener noreferrer" aria-label="Read {{ feature.title | escape }}">
+        <img src="{{ feature.image | relative_url }}" alt="{{ feature.image_alt | escape }}" loading="lazy" decoding="async">
+      </a>
+      <p class="press-card__credit">Image: {{ feature.image_credit | escape }}</p>
+      <div class="press-card__body">
+        <p class="press-card__meta">
+          <span>{{ feature.source | escape }}</span>
+          {% if feature.date %}<time datetime="{{ feature.date }}">{{ feature.date_label | escape }}</time>{% else %}<span>{{ feature.date_label | escape }}</span>{% endif %}
+        </p>
+        <h3><a href="{{ feature.url | escape }}" target="_blank" rel="noopener noreferrer">{{ feature.title | escape }}</a></h3>
+        <p>{{ feature.summary | escape }}</p>
+        <a class="press-card__link" href="{{ feature.url | escape }}" target="_blank" rel="noopener noreferrer">{{ feature.link_label | escape }} <span aria-hidden="true">&rarr;</span></a>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
 <!-- #### 2022-23
 Finalist in the 1m and 3m events at the 2023 Internationale Deutsche Sommermeisterschaften (German National Championships).
 

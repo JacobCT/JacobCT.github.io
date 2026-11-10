@@ -2,7 +2,7 @@
 title: "Searching for Continuous Gravitational Waves in the Parkes Pulsar Timing Array Data Release 3"
 collection: publications
 permalink: /publication/continuous-gw-ppta-dr3/
-date: 2025-10-20
+date: 2025-10-14
 year: 2025
 publication_type: "Peer-reviewed article"
 authors:

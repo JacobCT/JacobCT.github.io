@@ -2,9 +2,9 @@
 title: "Nanohertz Gravitational-Wave Constraints on Supermassive Binary Black Holes at Cosmic Dawn"
 collection: publications
 permalink: /publication/cosmic-dawn-smbhb-constraints/
-date: 2026-09-01
+date: 2026-11-02
 year: 2026
-publication_type: "Accepted article"
+publication_type: "Peer-reviewed article"
 authors:
   - "Yiqin Chen"
   - "Shi-Yi Zhao"
@@ -28,11 +28,14 @@ authors:
 highlight_author: "Jacob Cardinal Tremblay"
 journal: "Physical Review Letters"
 journal_abbreviation: "PRL"
+volume: "137"
+issue: "19"
+article_number: "191401"
 doi: "10.1103/5z5g-shly"
 doi_url: "https://doi.org/10.1103/5z5g-shly"
 arxiv: "2609.00613"
 arxiv_url: "https://arxiv.org/abs/2609.00613"
 paperurl: "https://arxiv.org/pdf/2609.00613"
-inspire_url: "https://inspirehep.net/arxiv/2609.00613"
+inspire_url: "https://inspirehep.net/literature/3198456"
 abstract: "This work introduces a redshift-aware pulsar-timing-array framework and applies it to PPTA DR3 to place direct constraints on supermassive binary black holes at cosmic dawn. Targeted searches toward J0100+2802 and JADES-GS-z14-0 exclude extremely massive binaries across the nanohertz band and demonstrate how PTAs can probe early-Universe black-hole assembly."
 ---

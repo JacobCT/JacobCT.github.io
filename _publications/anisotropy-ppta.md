@@ -2,7 +2,7 @@
 title: "Searching for anisotropy in the gravitational wave background using the Parkes Pulsar Timing Array"
 collection: publications
 permalink: /publication/anisotropy-ppta/
-date: 2026-02-12
+date: 2026-02-15
 year: 2026
 publication_type: "Peer-reviewed article"
 authors:
