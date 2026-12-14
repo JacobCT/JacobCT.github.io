@@ -31,6 +31,8 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+// Leave space for the sticky masthead when following in-page links.
+html { scroll-padding-top: 6rem; }
 ::selection { color: #202221; background: #b8c7b3; }
 .page__hero--overlay, #main, .masthead, .sidebar { animation: none; -webkit-animation: none; }
 a { text-underline-offset: 0.22em; }
@@ -47,6 +49,7 @@ h1, h2, h3, h4, h5, h6 {
   font-weight: 400;
   letter-spacing: -0.025em;
   text-wrap: pretty;
+  overflow-wrap: anywhere;
 }
 
 .masthead {
@@ -64,7 +67,9 @@ h1, h2, h3, h4, h5, h6 {
     font-weight: 400;
     letter-spacing: 0;
     &::before { height: 1px; border-radius: 0; background: var(--accent); }
-    &[aria-current] { color: var(--accent); border-bottom: 1px solid var(--accent); }
+    &[aria-current] { color: var(--accent); }
+    &[aria-current]::before { transform: scaleX(1); }
+    &:focus-visible { outline-offset: -2px; }
   }
   .hidden-links { background: var(--surface-raised); box-shadow: none; }
 }
@@ -106,6 +111,8 @@ h1, h2, h3, h4, h5, h6 {
   }
   .btn--light-outline {
     margin: 0.3rem 0.75rem 0.3rem 0;
+    text-shadow: none;
+    transition-property: background-color, border-color, color;
     padding: 0.65rem 1.1rem;
     min-height: 2.75rem;
     color: var(--accent);
@@ -116,6 +123,7 @@ h1, h2, h3, h4, h5, h6 {
     border-radius: 3px;
     background: var(--surface-raised);
     backdrop-filter: none;
+    &:last-child { margin-right: 0; }
     &:first-child { color: #182017; border-color: var(--accent); background: var(--accent); }
     &:hover { color: #182017; border-color: #c7d4c3; background: #c7d4c3; transform: none; }
   }
@@ -151,14 +159,15 @@ h1, h2, h3, h4, h5, h6 {
 .layout--archive .observatory-header__visual img { height: 100%; }
 
 .sidebar {
-  > div { padding: 0 1.2rem 0 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+  > div { padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
   .author__avatar img { border: 1px solid var(--border); border-radius: 0; max-width: 150px; }
   .author__name { font-size: 1.05rem; font-weight: 500; letter-spacing: 0; }
   .author__bio { color: var(--text-muted); font-size: 0.85rem; }
+  .author__bio p { font-size: inherit; }
   .author__urls a { color: $text-color; font-size: 0.85rem; }
 }
 
-.eyebrow { font-size: 0.7rem !important; font-weight: 500; letter-spacing: 0.12em; }
+.eyebrow { font-size: 0.75rem !important; font-weight: 500; letter-spacing: 0.12em; text-wrap: balance; }
 .page__content {
   p, li { color: $text-color; line-height: 1.75; }
   img:not(.emoji) { border-radius: 0; box-shadow: none; }
@@ -172,7 +181,8 @@ h1, h2, h3, h4, h5, h6 {
 }
 .home-lede, .publications-intro__lead, .research-intro__lead,
 .research-project__lead { color: $text-color !important; font-size: 1.1rem !important; line-height: 1.75 !important; }
-.home-intro { padding-top: 1rem; }
+.home-intro { margin-top: 1rem; padding-top: 0; }
+.home-intro .home-lede { margin-bottom: 0; }
 .section-heading h2 { font-size: 1.6rem; font-weight: 400; }
 .home-intro--with-portrait { grid-template-columns: minmax(0, 1.25fr) minmax(15rem, 0.75fr); }
 .home-intro__visual, .research-intro__visual {
@@ -271,6 +281,9 @@ h1, h2, h3, h4, h5, h6 {
 }
 .research-intro__count { background: var(--surface-raised); backdrop-filter: none; }
 
+.publications-intro { margin-bottom: 0; border-bottom: 0; }
+// The theme's smooth-scroll script measures the heading directly, ignoring scroll-padding.
+#press-section-title { padding-top: 6rem; margin-top: -6rem; }
 .publication-card { gap: 1.75rem; padding: 2rem 0; }
 .publication-card__year { font-size: 0.85rem; font-weight: 400; }
 .publication-card__title { font-size: clamp(1.25rem, 1.8vw, 1.65rem) !important; font-weight: 500; letter-spacing: 0; }
@@ -348,10 +361,15 @@ details, pre, blockquote, table { border-color: var(--border); }
   }
 }
 
+@media (min-width: 48em) {
+  // Keep the text column readable when the sidebar and photograph share the row.
+  .research-intro--with-portrait { grid-template-columns: minmax(0, 1fr) unquote("min(38%, 25rem)"); }
+}
 @media (min-width: 64em) {
   #main { display: flex; align-items: flex-start; gap: clamp(2rem, 4vw, 4rem); }
   #main::before, #main::after { display: none; }
   #main > .sidebar { flex: 0 0 12rem; width: 12rem; float: none; }
+  .sidebar.sticky { top: 5.25rem; height: calc(100vh - 5.25rem); }
   #main > .page, #main > .archive { flex: 1; min-width: 0; width: auto; float: none; }
   .page__content > p, .page__content > ul, .page__content > ol,
   .archive > p, .archive > ul, .archive > ol { max-width: 82ch; }
@@ -359,7 +377,9 @@ details, pre, blockquote, table { border-color: var(--border); }
   .athletics-page .archive > p { max-width: none; }
 }
 @media (max-width: 1023px) {
-  .sidebar > div { padding: 0; }
+  .sidebar .author__content { padding-inline: 0.6rem; vertical-align: middle; }
+  .sidebar .author__bio p { margin: 0.25rem 0 0; }
+  .sidebar .author__avatar { width: 3rem; vertical-align: middle; }
   .sidebar .author__avatar img { max-width: 90px; }
   .home-intro--with-portrait { grid-template-columns: minmax(0, 1fr) minmax(14rem, 0.7fr); }
 }
@@ -370,7 +390,11 @@ details, pre, blockquote, table { border-color: var(--border); }
   .page__hero--overlay.page__hero--observatory .wrapper,
   .research-page .page__hero--overlay.page__hero--observatory .wrapper { width: 100%; }
   .page__hero--overlay.page__hero--observatory,
-  .research-page .page__hero--overlay.page__hero--observatory { min-height: 30rem; padding: 3.5rem 0; }
+  .research-page .page__hero--overlay.page__hero--observatory { min-height: 26rem; padding: 3.5rem 0; }
+  .page__hero--overlay.page__hero--observatory .btn--light-outline {
+    padding-inline: clamp(0.5rem, calc(5vw - 0.5rem), 0.9rem);
+    font-size: 0.95rem;
+  }
   .layout--archive .page__hero--overlay.page__hero--observatory { min-height: 22rem; }
   .observatory-header__copy { width: 100%; max-width: 36rem; }
   .observatory-header__visual {
@@ -383,6 +407,8 @@ details, pre, blockquote, table { border-color: var(--border); }
   }
   .home-intro--with-portrait { grid-template-columns: 1fr; }
   .home-intro h2, .publications-intro h2, .research-intro h2 { font-size: 1.75rem; }
+  .publication-card { gap: 0.55rem; }
+  .publication-links { gap: 0.6rem; }
   .research-grid, .research-grid--compact { grid-template-columns: 1fr; gap: 1.5rem; }
   .research-grid--compact {
     .research-card__body { padding: 1rem; }
